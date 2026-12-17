@@ -1,68 +1,45 @@
-# God of War: Chains of Olympus HD Texture Pack
+# God of War: Chains of Olympus — HD Texture Pack
 
-God of War: Chains of Olympus HD Texture Pack (PPSSPP)
+Unofficial fan-made texture replacement for PPSSPP · UCES00842 (Europe).
 
-This is a complete HD texture pack for God of War: Chains of Olympus (PSP), developed for the PPSSPP emulator.
+[Interactive comparison](https://meskh4h4.github.io/God-of-War-Chains-of-Olympus/) · [Release 1.0](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/tag/1.0)
 
-**Key difference from normal upscales:** Instead of directly upscaling the original PSP textures, I used textures extracted from the **PS3 version** (God of War Collection – Chains of Olympus) and applied the upscale to those images. This gives a much better base quality before AI processing.
+## Methodology
 
-Out of 928 textures used in the pack, only 28 came from the original PSP dump with upscaling, because they either had no equivalent in the PS3 version or couldn't be extracted properly.
+The original pack uses HDcube4Plus 4× on PS3 remaster textures and PSP fallback textures. The original README reports 928 textures, including 28 PSP-derived images.
 
-# Project Features
+The PSP Upscaled edition is independent and uses only PSP texture sources. The other four editions use the PS3-based artwork with PSP fallbacks. Normal preserves standard colors; Vivid uses enhanced color treatment. The original Vivid workflow converted AdobeRGB to sRGB while preserving transparency.
 
-- **AI-Powered Upscaling**  
-  All main textures were processed using the HDCube4Plus AI model.
+The game’s blur and strong lighting can reduce visible differences in gameplay. Original artwork belongs to its respective owners.
 
-- **Source from PS3 Version**  
-  Textures were extracted from the PS3 remaster of God of War: Chains of Olympus, which already provides higher resolution artwork compared to the PSP original. These were then upscaled 4x for maximum quality.
+## Downloads
 
-- **Folder Structure**  
-  The folders inside the pack are named exactly as they were extracted from the PS3 version.
-  
-# Pack Versions
+Choose one edition only.
 
-The pack is available in four different versions.
+- [HD PNG Normal](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.PNG.Normal.rar) — 740 MB
 
-## PNG (Best Quality)
+- [HD PNG Vivid](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.PNG.Vivid.rar) — 821 MB
 
-PNG preserves the highest quality textures, but has a greater impact on performance.
+- [HD KTX2 Normal](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.KTX2.Normal.rar) — 594 MB
 
-- **PNG Normal**
-- **PNG Vibrant Colors**
+- [HD KTX2 Vivid](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.KTX2.Vivid.rar) — 602 MB
 
-Each version is between 750 and 850 MB. Every version is provided as a **single .rar file** – no splitting required, as each one fits well within GitHub’s 2GB limit.
+- [PSP Upscaled](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.PSP.Upscaled.rar) — 399 MB
 
-## KTX2 (Better Performance)
+- [PSP dump and PS3 assets](https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.PSP.Dump.and.PS3.Assets.rar) — 212 MB (creator resources; not required for installation).
 
-KTX2 is a compressed format optimized for emulation.
+## Installation
 
-- **KTX2 Normal**
-- **KTX2 Vibrant Colors**
+1. Extract the selected RAR.
 
-These versions include:
+2. Copy the `UCES00842` folder containing `textures.ini` into `PSP/TEXTURES/` in your PPSSPP memory stick.
 
-- Better performance
-- Faster loading
-- Smaller file size (600 MB)
+3. Enable Replace textures in Settings / Tools / Developer Tools. Disable texture dumping during normal play.
 
-The visual difference compared to PNG is minimal in most cases. Therefore, I recommend using KTX2. If your PC is powerful, you can go with PNG, but if it's a bit weaker, use KTX2. The visual difference is so minimal that you won't even notice it, and it will run much better..
+4. Do not mix editions.
 
-# Difference from the "Vibrant Colors" Version
+## Comparison
 
-The Vibrant Colors version uses color processing that slightly increases the vibrancy and chromatic fidelity of the images.
+The [comparison website](https://meskh4h4.github.io/God-of-War-Chains-of-Olympus/) includes eight scenes and 4 variants. Separate captures for KTX2 Vivid and PSP Upscaled are not currently available.
 
-This process was done by converting color profiles using AdobeRGB → sRGB, preserving transparency and applying maximum PNG compression.
-
-The goal is to produce slightly more vibrant colors without distorting the original artwork.
-
-# Installation
-
-1. Copy the UCES00842 folder to your \Textures folder
-2. Enable texture replacements in the developer tools
-3. Done!
-
-## 📸 Interactive Comparison (Slider)
-
-To see the real difference in quality between the original textures and the AI upscale, access the interactive comparator:
-
-👉 **Screenshots:** https://meskh4h4.github.io/God-of-War-Chains-of-Olympus/
+Use with your own legally obtained game. No game executable or ISO is included in this documentation.

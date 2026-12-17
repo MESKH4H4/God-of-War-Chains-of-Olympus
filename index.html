@@ -1,243 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GOW: Chains of Olympus HD - Comparison Hub</title>
-    
-    <script defer src="https://unpkg.com/img-comparison-slider@7/dist/index.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/img-comparison-slider@7/dist/styles.css" />
-
-    <style>
-        :root {
-            --gow-red: #8b0000;
-            --gow-gold: #c5a059;
-            --dark-bg: #050505;
-            --card-bg: #121212;
-            --text-gray: #888;
-        }
-
-        body { 
-            font-family: 'Times New Roman', serif; 
-            background-color: var(--dark-bg); 
-            color: #e0e0e0; 
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-image: radial-gradient(circle at center, #1a0000 0%, #050505 100%);
-        }
-
-        .container { max-width: 1100px; width: 100%; text-align: center; }
-
-        header { 
-            padding: 30px 0; 
-            margin-bottom: 20px; 
-            border-bottom: 2px solid var(--gow-red);
-            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.2);
-        }
-        
-        h1 { 
-            color: var(--gow-gold); 
-            margin: 0; 
-            font-size: 2.5rem; 
-            text-transform: uppercase; 
-            letter-spacing: 4px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .category-menu {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .btn-cat {
-            background: #1a1a1a;
-            border: 1px solid #333;
-            color: var(--gow-gold);
-            padding: 15px;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.4s;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
-
-        .btn-cat.active {
-            border-color: var(--gow-red);
-            background: var(--gow-red);
-            color: white;
-        }
-
-        .image-selector {
-            margin: 20px 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn-img {
-            width: 45px;
-            height: 45px;
-            border: 1px solid var(--gow-gold);
-            background: transparent;
-            color: var(--gow-gold);
-            cursor: pointer;
-            transition: 0.3s;
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-        }
-
-        .btn-img.active {
-            background: var(--gow-gold);
-            color: black;
-            transform: scale(1.1);
-        }
-
-        .comparison-area {
-            background: var(--card-bg);
-            padding: 5px;
-            border: 1px solid #222;
-            box-shadow: 0 0 40px rgba(0,0,0,1);
-        }
-
-        img-comparison-slider {
-            width: 100%;
-            --divider-color: var(--gow-red);
-            --default-handle-color: var(--gow-red);
-        }
-
-        img-comparison-slider img {
-            width: 100%;
-            max-height: 75vh;
-            object-fit: contain;
-            display: block;
-        }
-
-        .label-box {
-            display: flex;
-            justify-content: space-between;
-            padding: 15px;
-            font-weight: bold;
-            color: var(--gow-gold);
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
-
-        footer { margin-top: 60px; color: #444; font-size: 0.75rem; }
-    </style>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Compare eight scenes and 4 variants for UCES00842." name="description"/>
+<title>God of War: Chains of Olympus — HD Texture Pack</title>
+<link href="style.css?v=chains-current-1" rel="stylesheet"/><script defer="" src="app.js?v=chains-current-1"></script>
 </head>
 <body>
-
-    <div class="container">
-        <header>
-            <h1>GOW: Chains of Olympus HD</h1>
-            <p style="color: var(--text-gray); text-transform: uppercase; font-size: 0.8rem;">Interface de Comparação</p>
-        </header>
-
-        <div class="category-menu">
-            <button class="btn-cat active" onclick="setCategory('psp_vs_ktx2', this)">PSP vs PS3 AI Upscale</button>
-            <button class="btn-cat" onclick="setCategory('ktx2_vs_color', this)">Normal vs Vivid Colors</button>
-            <button class="btn-cat" onclick="setCategory('png_vs_ktx2', this)">PNG vs KTX2 Performance</button>
-        </div>
-
-        <div class="image-selector" id="imgSelector"></div>
-
-        <div class="comparison-area">
-            <div class="label-box">
-                <span id="label-left">Original</span>
-                <span id="label-right">HD</span>
-            </div>
-            
-            <img-comparison-slider id="slider">
-                <img slot="first" id="img-before" src="" />
-                <img slot="second" id="img-after" src="" />
-            </img-comparison-slider>
-        </div>
-
-        <footer>
-            PROJETO DESENVOLVIDO POR MESKH4H4 | GOD OF WAR HD 2026
-        </footer>
-    </div>
-
-    <script>
-        const baseUrl = "https://meskh4h4.github.io/God-of-War-Chains-of-Olympus/comparacoes";
-        
-        let currentCategory = 'psp_vs_ktx2';
-        let currentIndex = 0;
-
-        const configs = {
-            'psp_vs_ktx2': {
-                leftDir: 'PSP/psp-4x',
-                rightDir: 'KTX2/ktx2-opt',
-                labelL: 'PSP Original',
-                labelR: 'PS3 HD AI'
-            },
-            'ktx2_vs_color': {
-                leftDir: 'KTX2/ktx2-opt',
-                rightDir: 'VIVID/vivid-hd',
-                labelL: 'HD Padrão',
-                labelR: 'HD Vivid'
-            },
-            'png_vs_ktx2': {
-                leftDir: 'PS3-AI/png-hd',
-                rightDir: 'KTX2/ktx2-opt',
-                labelL: 'PNG (Original)',
-                labelR: 'KTX2 (Otimizado)'
-            }
-        };
-
-        function initSelector() {
-            const selector = document.getElementById('imgSelector');
-            selector.innerHTML = ''; // Limpa antes de criar
-            // Alterado para 7 (total 8 imagens: 0 a 7)
-            for (let i = 0; i <= 7; i++) {
-                const btn = document.createElement('button');
-                btn.innerText = i;
-                btn.className = 'btn-img' + (i === currentIndex ? ' active' : '');
-                btn.onclick = () => setIndex(i, btn);
-                selector.appendChild(btn);
-            }
-        }
-
-        function setCategory(cat, btn) {
-            currentCategory = cat;
-            document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateImages();
-        }
-
-        function setIndex(idx, btn) {
-            currentIndex = idx;
-            document.querySelectorAll('.btn-img').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateImages();
-        }
-
-        function updateImages() {
-            const config = configs[currentCategory];
-            const imgBefore = document.getElementById('img-before');
-            const imgAfter = document.getElementById('img-after');
-            
-            // Adicionado t=${new Date().getTime()} para evitar bugs de cache
-            const cacheBuster = `?t=${new Date().getTime()}`;
-            
-            const newSrcBefore = `${baseUrl}/${config.leftDir}-${currentIndex}.png${cacheBuster}`;
-            const newSrcAfter = `${baseUrl}/${config.rightDir}-${currentIndex}.png${cacheBuster}`;
-
-            imgBefore.src = newSrcBefore;
-            imgAfter.src = newSrcAfter;
-
-            document.getElementById('label-left').innerText = config.labelL;
-            document.getElementById('label-right').innerText = config.labelR;
-        }
-
-        initSelector();
-        updateImages();
-    </script>
-</body>
-</html>
+<main class="shell">
+<header class="masthead"><div class="topline"><span class="eyebrow">MESKH4H4 / TEXTURE PROJECTS</span><div aria-label="Language" class="languages"><button aria-pressed="true" id="en">EN</button><button aria-pressed="false" id="pt">PT-BR</button></div></div><div class="brand"><div aria-hidden="true" class="omega">Ω</div><div><h1>GOD OF WAR<span>Chains of Olympus</span></h1><p class="subtitle" data-t="subtitle">HD texture pack · Interactive comparison</p></div></div><div class="meta"><span>UCES00842</span><span data-t="meta">8 scenes · 4 variants</span></div></header>
+<section aria-labelledby="sceneTitle" class="workspace">
+<div class="sectionhead"><div><div class="eyebrow" data-t="sceneLabel">SELECTED SCENE</div><h2 id="sceneTitle">01 / Title screen</h2></div><div class="nav"><button aria-label="Previous scene" id="prev">‹</button><span id="sceneCount">01 / 08</span><button aria-label="Next scene" id="next">›</button></div></div>
+<div class="pair"><label><span data-t="left">LEFT VERSION</span><select id="left"></select></label><button aria-label="Swap versions" id="swap" title="Swap versions">⇄</button><label><span data-t="right">RIGHT VERSION</span><select id="right"></select></label></div>
+<div class="toolbar"><div class="modes"><button aria-pressed="true" data-t="wipe" id="wipe">Slider</button><button aria-pressed="false" data-t="side" id="side">Side by side</button></div><div class="zoom"><button aria-label="Zoom out" id="minus">−</button><output id="zoomValue">100%</output><button aria-label="Zoom in" id="plus">+</button><button data-t="reset" id="reset">Reset</button><button data-t="full" id="full">Fullscreen</button></div></div>
+<div aria-busy="true" class="view" id="view"><div aria-label="Screenshot comparison" class="stage" id="stage" tabindex="0"><div class="pane pane-left"><img alt="" draggable="false" id="imageL"/></div><div class="pane pane-right"><img alt="" draggable="false" id="imageR"/></div><div aria-hidden="true" class="line" id="line"><span>‹ ›</span></div><span class="tag tag-left" id="tagL"></span><span class="tag tag-right" id="tagR"></span></div><div class="status" id="status" role="status">Loading…</div><div class="range-row" id="rangeRow"><span data-t="left">LEFT VERSION</span><input aria-label="Comparison divider" id="split" max="100" min="0" type="range" value="50"/><span data-t="right">RIGHT VERSION</span></div></div>
+<p class="hint" id="hint"></p>
+<div class="presets" id="presets"></div>
+</section>
+<section class="scenes"><div class="sectionhead"><div><div class="eyebrow" data-t="browse">BROWSE THE GALLERY</div><h2 data-t="scenes">Choose a scene</h2></div><span class="muted" data-t="thumbNote">Original PSP previews</span></div><div class="scene-grid" id="sceneGrid"></div></section>
+<section aria-labelledby="downloadsTitle" class="downloads" id="downloads"><div class="sectionhead"><div><div class="eyebrow" data-t="downloadEyebrow">VERSION 1.0 · ORIGINAL RELEASE</div><h2 data-t="downloadTitle" id="downloadsTitle">Download the texture pack</h2></div></div><p class="download-intro" data-t="downloadIntro">Choose only one of the five editions.</p><div class="download-grid"><article class="download-card"><div class="download-card-head"><h3>HD PNG Normal</h3><span class="download-size" data-t="editionSize0">740 MB</span></div><p data-t="editionDesc0">Lossless PNG storage, normal colors.</p><div class="download-links"><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.PNG.Normal.rar"><span data-t="downloadSingle">Download RAR</span></a></div></article><article class="download-card"><div class="download-card-head"><h3>HD PNG Vivid</h3><span class="download-size" data-t="editionSize1">821 MB</span></div><p data-t="editionDesc1">Lossless PNG storage, vibrant colors.</p><div class="download-links"><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.PNG.Vivid.rar"><span data-t="downloadSingle">Download RAR</span></a></div></article><article class="download-card"><div class="download-card-head"><h3>HD KTX2 Normal</h3><span class="download-size" data-t="editionSize2">594 MB</span></div><p data-t="editionDesc2">Compressed KTX2, normal colors.</p><div class="download-links"><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.KTX2.Normal.rar"><span data-t="downloadSingle">Download RAR</span></a></div></article><article class="download-card"><div class="download-card-head"><h3>HD KTX2 Vivid</h3><span class="download-size" data-t="editionSize3">602 MB</span></div><p data-t="editionDesc3">Compressed KTX2, vibrant colors.</p><div class="download-links"><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.HD.KTX2.Vivid.rar"><span data-t="downloadSingle">Download RAR</span></a></div></article><article class="download-card"><div class="download-card-head"><h3>PSP Upscaled</h3><span class="download-size" data-t="editionSize4">399 MB</span></div><p data-t="editionDesc4">Upscale using only original PSP textures.</p><div class="download-links"><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.PSP.Upscaled.rar"><span data-t="downloadSingle">Download RAR</span></a></div></article></div><div class="download-resource"><div><h3 data-t="downloadDumpTitle">For texture pack creators</h3><p data-t="downloadDumpDesc">PSP dump and PS3 assets; not required for installation.</p></div><div class="download-resource-action"><span class="download-size" data-t="dumpSize">212 MB</span><a class="download-link" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/download/1.0/God.of.War.Chains.of.Olympus.PSP.Dump.and.PS3.Assets.rar"><span data-t="downloadSingle">Download RAR</span></a></div></div><div class="download-install"><h3 data-t="downloadInstallTitle">Installation</h3><p data-t="downloadInstall">Extract one edition, copy UCES00842 to PSP/TEXTURES/ in your PPSSPP memory stick and enable Replace textures.</p><div class="download-links"><a class="download-secondary" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus#installation"><span data-t="downloadDocs">Full instructions on GitHub</span></a><a class="download-secondary" href="https://github.com/MESKH4H4/God-of-War-Chains-of-Olympus/releases/tag/1.0"><span data-t="downloadRelease">All release files</span></a></div></div></section>
+<section class="notes"><div><h2 data-t="about">About the comparisons</h2><p data-t="note1">Compare the four variants available in the original screenshots. KTX2 Vivid and PSP Upscaled have no separate captures.</p><p data-t="note2">The original pack uses HDcube4Plus 4× on PS3 remaster textures and PSP fallback textures. The original README reports 928 textures, including 28 PSP-derived images.</p></div><div><h2 data-t="compat">Coverage and compatibility</h2><p data-t="note3">European PSP version · UCES00842.</p><p data-t="note4">In-game blur and strong lighting can obscure texture improvements. KTX2 performance depends on hardware and renderer.</p></div></section>
+<footer><span>MESKH4H4 · 2026</span><span data-t="footer">Unofficial fan-made texture project. Game and artwork belong to their respective owners.</span></footer>
+</main><noscript>Enable JavaScript to use the comparison. Ative o JavaScript para usar o comparador.</noscript>
+</body></html>
